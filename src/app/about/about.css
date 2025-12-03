@@ -1,0 +1,39 @@
+.about-container {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #fdfdfd;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .about-container h1,
+  .about-container h2 {
+    color: #0a5b69;
+  }
+  
+  .about-container p,
+  .about-container li {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  
+  .about-container ul {
+    padding-left: 20px;
+  }
+  
+  button {
+    margin-top: 20px;
+    padding: 8px 16px;
+    background-color: #007bff;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  
+  button:hover {
+    background-color: #0056b3;
+  }
+  

@@ -1,0 +1,51 @@
+<div class="payment-container">
+  <h2>Book Your Slot - ₹{{ price }}</h2>
+
+  <label>Date:</label>
+  <input type="date" [(ngModel)]="date" />
+
+  <label>Time Slot:</label>
+  <select [(ngModel)]="time">
+    <option value="" disabled selected>Select Time Slot</option>
+    <option *ngFor="let slot of timeSlots" [value]="slot">{{ slot }}</option>
+  </select>
+
+  <label>Location:</label>
+  <select [(ngModel)]="location">
+    <option value="" disabled selected>Select Location</option>
+    <option *ngFor="let loc of locations" [value]="loc">{{ loc }}</option>
+  </select>
+
+  <button (click)="checkAvailability()">Check Availability</button>
+  <p class="availability-msg">{{ message }}</p>
+
+  <div *ngIf="isAvailable">
+    <h3>Payment Method</h3>
+
+    <label><input type="radio" name="paymentMode" value="credit" [(ngModel)]="paymentMode" /> Credit/Debit Card</label>
+    <label><input type="radio" name="paymentMode" value="upi" [(ngModel)]="paymentMode" /> UPI</label>
+
+    <div *ngIf="paymentMode === 'credit'" class="payment-details">
+      <label>Card Number:</label>
+      <input type="text" maxlength="16" [(ngModel)]="cardNumber" />
+
+      <label>CVV:</label>
+      <input type="password" maxlength="3" [(ngModel)]="cvv" />
+    </div>
+
+    <div *ngIf="paymentMode === 'upi'" class="payment-details">
+      <label>UPI ID:</label>
+      <input type="text" [(ngModel)]="upiId" />
+    </div>
+
+    <button (click)="bookSlot()">Confirm Booking & Pay ₹{{ price }}</button>
+  </div>
+
+  <!-- Popup -->
+  <div class="popup" *ngIf="showPopup">
+    <div class="popup-content">
+      <h3> Payment & Booking Successful!</h3>
+      <p>Redirecting to dashboard...</p>
+    </div>
+  </div>
+</div>

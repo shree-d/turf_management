@@ -1,0 +1,17 @@
+<div class="contact-container">
+    <h2>Contact Us</h2>
+    <form (ngSubmit)="submitForm()" #contactForm="ngForm">
+      <label>Name:</label>
+      <input type="text" [(ngModel)]="name" name="name" required>
+  
+      <label>Email:</label>
+      <input type="email" [(ngModel)]="email" name="email" required>
+  
+      <label>Message:</label>
+      <textarea [(ngModel)]="message" name="message" required></textarea>
+  
+      <button type="submit">Submit</button>
+      <button type="button" (click)="goBack()">Back</button>
+    </form>
+  </div>
+  

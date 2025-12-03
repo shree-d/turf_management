@@ -1,0 +1,17 @@
+<div class="feedback-container">
+    <h2>Feedback Form</h2>
+    <form (ngSubmit)="submitFeedback()">
+      <label>Name:</label>
+      <input type="text" [(ngModel)]="name" name="name" required />
+  
+      <label>Email:</label>
+      <input type="email" [(ngModel)]="email" name="email" required />
+  
+      <label>Your Feedback:</label>
+      <textarea [(ngModel)]="feedback" name="feedback" required></textarea>
+  
+      <button type="submit">Submit Feedback</button>
+      <button type="button" (click)="goBack()">Back</button>
+    </form>
+  </div>
+  
